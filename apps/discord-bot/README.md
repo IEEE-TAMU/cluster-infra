@@ -22,10 +22,11 @@ When `BAMBU_NOTIFY_CHANNEL_ID` is set, the bot watches the printer and posts a p
 
 ## Lounge officer presence sensor
 
-An ESP32 with a light sensor in the lounge posts whether the room light is on to
+An ESP32 with a light sensor in the lounge reports whether the room light is on.
+It is wired by USB to `ieee-tamu-5B`, and a serial bridge on that host posts to
 the bot's `/officer-status` endpoint. The bot keeps a minimal embed updated in
-`#officer-hours` and marks the sensor offline after 90 seconds
-without a heartbeat.
+`#officer-hours` and marks the sensor offline after 90 seconds without a
+heartbeat.
 
 The endpoint is reachable from the lounge LAN through Traefik on any k3s node:
 
@@ -40,6 +41,7 @@ The rest of the bot API stays cluster-internal. Requests must send
 `Authorization: Bearer <OFFICER_STATUS_API_KEY>`; the key lives in
 `secrets/discord.yaml`.
 
-The channel comes from `discord-ids.yaml`
-(`OFFICER_HOURS_CHANNEL_ID`). The device ID, Wi-Fi credentials, and
-key are flashed in the firmware under `discord/firmware/lounge-light-sensor`.
+The channel comes from `discord-ids.yaml` (`OFFICER_HOURS_CHANNEL_ID`). The
+serial bridge, udev rule, and device ID live in the `nix-cluster` repository
+under `modules/lounge-presence.nix`; the ESP32 firmware is in
+`discord/firmware/lounge-light-sensor`.

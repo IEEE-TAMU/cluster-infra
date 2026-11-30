@@ -13,11 +13,11 @@ spec:
         app: discord
       annotations:
         # Bump this when discord-config changes so pods pick up new env vars.
-        ieee-tamu.org/config-revision: "2026-11-23-officer-hours-channel"
+        ieee-tamu.org/config-revision: "2026-11-30-serial-presence"
     spec:
       containers:
         - name: discord
-          image: ghcr.io/ieee-tamu/discord-bot:0.2.16
+          image: ghcr.io/ieee-tamu/discord-bot:0.2.17
           ports:
             - containerPort: 3000
           envFrom:

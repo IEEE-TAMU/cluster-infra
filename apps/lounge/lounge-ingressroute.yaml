@@ -9,3 +9,6 @@ spec:
       services:
         - name: lounge
           port: 3000
+      middlewares:
+        - name: traefik-helper-favicon
+          namespace: traefik-helper

@@ -27,6 +27,7 @@ data:
   PRINT_ALLOWED_CHANNEL_IDS: ""
   PRINT_COOLDOWN_SECONDS: "5"
   PRINT_MAX_FILE_MB: "10"
+  PRINT_RELOAD_ANIMATION_URL: "https://lounge.ieeetamu.org/print-reload.gif"
   # Bambu Lab X2D control API on ieee-tamu-5B.
   BAMBU_AGENT_URL: "http://192.168.1.10:8789"
   # Comma-separated role IDs allowed to use the 3D printer. When empty, only

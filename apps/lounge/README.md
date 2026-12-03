@@ -6,7 +6,7 @@ agent, print jobs to the `print-agent`, and 3D print jobs to the
 `bambu-printer-agent` on `ieee-tamu-5B`.
 
 - Host: `lounge.ieeetamu.org`
-- Image: `ghcr.io/ieee-tamu/lounge:0.1.7`
+- Image: `ghcr.io/ieee-tamu/lounge:0.1.8`
 - Portal client: `oidc__Pe6cCksIt9m5wJX` (managed in `/admin/oidc-clients`)
 - Music agent: `http://192.168.1.10:8787`
 - Print agent: `http://192.168.1.10:8788`

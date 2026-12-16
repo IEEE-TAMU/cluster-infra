@@ -17,7 +17,7 @@ spec:
     spec:
       initContainers:
         - name: init-permissions
-          image: monica:4.1.2-apache
+          image: monica:6.0.0-apache
           imagePullPolicy: Always
           command: ["sh", "-c"]
           args:
@@ -36,7 +36,7 @@ spec:
               subPath: oauth-private.key
       containers:
         - name: monica
-          image: monica:4.1.2-apache
+          image: monica:6.0.0-apache
           imagePullPolicy: Always
           ports:
             - containerPort: 80

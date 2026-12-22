@@ -24,9 +24,12 @@ When `BAMBU_NOTIFY_CHANNEL_ID` is set, the bot watches the printer and posts a p
 
 An ESP32 with a light sensor in the lounge reports whether the room light is on.
 It is wired by USB to `ieee-tamu-5B`, and a serial bridge on that host posts to
-the bot's `/officer-status` endpoint. The bot keeps a minimal embed updated in
-`#officer-hours` and marks the sensor offline after 90 seconds without a
-heartbeat.
+the bot's `/officer-status` endpoint. The bot keeps a minimal, timestamp-free
+embed updated in `#officer-hours`; after 90 seconds without a heartbeat it marks
+the sensor offline. It also posts one offline alert to
+`#officer-bot-notifications` at the 90-second mark and one recovery alert when
+the sensor reports again. Those alerts come from
+`OFFICER_STATUS_ALERT_CHANNEL_ID` (`OFFICER_BOT_NOTIFICATIONS_CHANNEL_ID`).
 
 The endpoint is reachable from the lounge LAN through Traefik on any k3s node:
 

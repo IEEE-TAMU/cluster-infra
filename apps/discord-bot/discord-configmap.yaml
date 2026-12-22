@@ -44,3 +44,5 @@ data:
   # in this channel and marks the sensor offline after a missed heartbeat window.
   OFFICER_STATUS_CHANNEL_ID: "$(OFFICER_HOURS_CHANNEL_ID)"
   OFFICER_STATUS_STALE_SECONDS: "90"
+  # One offline alert after the stale timeout and one recovery alert.
+  OFFICER_STATUS_ALERT_CHANNEL_ID: "$(OFFICER_BOT_NOTIFICATIONS_CHANNEL_ID)"
